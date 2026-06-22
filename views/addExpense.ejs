@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Expense</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>ExpenseFlow</h2>
+
+    <div>
+        <a href="/">Dashboard</a>
+        <a href="/expenses-page">Expenses</a>
+        <a href="/add-expense">Add Expense</a>
+    </div>
+</nav>
+
+<div class="form-container">
+
+    <h1>Add Expense</h1>
+
+    <form action="/method2/expenses" method="POST">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Expense Title"
+            required
+        >
+
+        <input
+            type="number"
+            name="amount"
+            placeholder="Amount"
+            required
+        >
+
+
+        <select name="category">
+
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Entertainment</option>
+
+        </select>
+        <select name="userId" required>
+
+    <option value="">Select User</option>
+
+    <% users.forEach(user => { %>
+
+        <option value="<%= user._id %>">
+            <%= user.name %>
+        </option>
+
+    <% }) %>
+
+</select>
+
+        <button type="submit">
+            Add Expense
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

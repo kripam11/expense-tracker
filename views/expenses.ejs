@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expenses</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>ExpenseFlow</h2>
+
+    <div>
+        <a href="/">Dashboard</a>
+        <a href="/expenses-page">Expenses</a>
+        <a href="/add-expense">Add Expense</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="header-row">
+        <h1>All Expenses</h1>
+        <a href="/add-expense" class="btn">+ Add Expense</a>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <% expenses.forEach(expense => { %>
+
+                <tr>
+
+                    <td><%= expense.title %></td>
+
+                    <td>
+                        ₹ <%= expense.amount %>
+                    </td>
+
+                    <td>
+                        <span class="badge">
+                            <%= expense.category %>
+                        </span>
+                    </td>
+
+                    <td>
+                        <%= expense.date.toDateString() %>
+                    </td>
+
+                </tr>
+
+                <% }) %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

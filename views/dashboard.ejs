@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>ExpenseFlow</h2>
+
+    <div>
+        <a href="/">Dashboard</a>
+        <a href="/expenses-page">Expenses</a>
+        <a href="/add-expense">Add Expense</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Expense Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <p><%= count %></p>
+        </div>
+
+        <div class="card">
+            <h3>Total Spending</h3>
+            <p>₹ <%= total %></p>
+        </div>
+
+        <div class="card">
+            <h3>Highest Expense</h3>
+            <p>₹ <%= highest %></p>
+        </div>
+
+        <div class="card">
+            <h3>Average Expense</h3>
+            <p>₹ <%= average %></p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
