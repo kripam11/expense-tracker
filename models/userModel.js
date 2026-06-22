@@ -12,9 +12,9 @@ const userSchema = new Schema({
         unique : true,
         maxlength : 25
     },
-    date : {
-        type : Date,
-        default : Date.now()
+    password : {
+        type : String,
+        required : true
     }
 });
 

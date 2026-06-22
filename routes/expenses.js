@@ -62,7 +62,7 @@ router.post("/expenses", async(req,res)=>{
         //     expense : savedExpense,
         //     success : true
         // })
-        res.redirect("/expenses-page");
+        res.redirect("/method2/expenses-page");
         console.log("Expense Saved");
         // res.redirect("/method2/expenses-page");
     }

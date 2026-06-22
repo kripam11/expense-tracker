@@ -7,6 +7,8 @@ import Expense from "./models/expense.js";
 import User from "./models/userModel.js";
 import path from "path";
 import { fileURLToPath } from "url";
+import session from "express-session";
+import passport from "passport";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -17,6 +19,17 @@ const __dirname = path.dirname(__filename);
 myConnection();
 app.use(express.json());
 app.use(bodyParser.urlencoded({extended : true}));
+app.use(
+    session({
+        secret: "expenseTrackerSecret",
+        resave: false,
+        saveUninitialized: false
+    })
+);
+
+app.use(passport.initialize());
+
+app.use(passport.session());
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
@@ -25,6 +38,9 @@ app.use("/method1",users);
 app.use("/method2",expenses);
 
 app.get("/", async (req,res)=>{
+     if(!req.isAuthenticated()){
+        return res.redirect("/method1/login");
+    }
     try{
 
         const count = await Expense.countDocuments();

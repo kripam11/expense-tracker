@@ -155,3 +155,44 @@ button{
 button:hover{
     opacity:0.9;
 }
+.auth-container{
+    margin-top:100px;
+    max-width:450px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.auth-container h1{
+    margin-bottom:10px;
+    color:white;
+}
+
+.subtitle{
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+.auth-link{
+    margin-top:20px;
+    color:#94a3b8;
+}
+
+.auth-link a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.auth-link a:hover{
+    text-decoration:underline;
+}
+
+input::placeholder{
+    color:#94a3b8;
+}
+
+input:focus{
+    outline:none;
+    border:1px solid #60a5fa;
+    box-shadow:0 0 0 3px rgba(96,165,250,0.2);
+}
