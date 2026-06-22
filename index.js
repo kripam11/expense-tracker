@@ -23,7 +23,10 @@ app.use(
     session({
         secret: "expenseTrackerSecret",
         resave: false,
-        saveUninitialized: false
+        saveUninitialized: false,
+        cookie : {
+        maxAge : 1000 * 60 * 60 *24,
+    }
     })
 );
 
